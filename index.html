@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sunrise ERP · School Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===================== TOAST ===================== -->
+<div id="toast" class="toast"></div>
+
+<!-- ===================== LOGIN SCREEN ===================== -->
+<section id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="brand">
+      <span class="brand-mark">SR</span>
+      <div>
+        <h1>Sunrise ERP</h1>
+        <p class="brand-sub">School Records &amp; Performance Ledger</p>
+      </div>
+    </div>
+
+    <form id="loginForm" class="login-form">
+      <label class="field">
+        <span>Role</span>
+        <select id="loginRole" required>
+          <option value="admin">Admin</option>
+          <option value="teacher">Teacher</option>
+          <option value="student">Student</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Username</span>
+        <input id="loginUsername" type="text" autocomplete="username" required />
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input id="loginPassword" type="password" autocomplete="current-password" required />
+      </label>
+      <p id="loginError" class="error-text" hidden></p>
+      <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+    </form>
+
+    <details class="demo-creds">
+      <summary>Demo credentials</summary>
+      <ul>
+        <li><strong>Admin</strong> — admin / admin123</li>
+        <li><strong>Teacher</strong> — rmehta / teach123</li>
+        <li><strong>Student</strong> — aarav01 / stud123</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- ===================== APP SHELL ===================== -->
+<div id="appShell" class="app-shell" hidden>
+  <aside class="sidebar">
+    <div class="brand brand-compact">
+      <span class="brand-mark">SR</span>
+      <div>
+        <h1>Sunrise ERP</h1>
+        <p id="sidebarSchoolName" class="brand-sub">Sunrise Public School</p>
+      </div>
+    </div>
+    <nav id="sidebarNav" class="sidebar-nav"></nav>
+    <div class="sidebar-user">
+      <div class="user-chip">
+        <span id="userInitials" class="user-initials"></span>
+        <div>
+          <p id="userName" class="user-name"></p>
+          <p id="userRole" class="user-role"></p>
+        </div>
+      </div>
+      <button id="logoutBtn" class="btn btn-ghost btn-block">Log out</button>
+    </div>
+  </aside>
+
+  <main class="main-panel">
+    <header class="topbar">
+      <h2 id="viewTitle">Dashboard</h2>
+      <p id="viewSubtitle" class="view-subtitle"></p>
+    </header>
+    <div id="viewRoot" class="view-root"></div>
+  </main>
+</div>
+
+<!-- ===================== MODAL ===================== -->
+<div id="modalOverlay" class="modal-overlay" hidden>
+  <div id="modalCard" class="modal-card"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
